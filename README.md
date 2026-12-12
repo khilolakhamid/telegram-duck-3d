@@ -1,0 +1,98 @@
+# Telegram Duck 3D
+
+A lightweight, low-poly 3D rubber duck with built-in animations, ready to drop into a web or mobile app (three.js, Babylon.js, Unity glTFast, Godot, etc.).
+
+```
+models/
+└── duck.glb   # the model + all animations in one file (glTF 2.0 binary)
+```
+
+## Model
+
+| | |
+|---|---|
+| Format | glTF 2.0 binary (`.glb`), no external files |
+| File size | ~285 KB |
+| Triangles | ~9,000 for the duck itself (plus a tear and a heart used by effects) |
+| Textures | none: colours come from PBR materials |
+| Shading | smooth normals |
+| Units / axes | Y up, the duck faces +Z, base sits on y = 0, height ≈ 1.13 |
+
+### Node hierarchy
+
+```
+Duck                    root: whole-body motion (dance, laugh, sad...)
+├── Body
+└── Head                pivot at the neck
+    ├── Head_Mesh
+    ├── Bill_Upper      pivot at the mouth corner
+    ├── Bill_Lower      pivot at the mouth corner (the jaw)
+    ├── Mouth_Inside    dark mouth cavity, hidden while the beak is closed
+    ├── Tongue
+    ├── Eye_R / Eye_L   right / left from the duck's point of view
+    ├── Tear_Laugh_R1..3, Tear_Laugh_L1..3
+    ├── Tear_Sad_R, Tear_Sad_L
+└── Heart
+```
+
+Effect objects (tears, heart) have scale 0 at rest, so they are invisible until an animation shows them.
+
+### Materials
+
+`Rubber_Yellow`, `Beak_Orange`, `Eye_Glossy`, `Mouth_Dark`, `Tongue_Pink`, `Tear_Blue`, `Heart_Red`.
+
+## Animations
+
+All clips are stored in `duck.glb`, sampled at 30 fps. Looping clips start and end in the same pose.
+
+| Clip | Duration | Loop | What it does | Suggested trigger |
+|---|---|---|---|---|
+| `LookAround` | 6.5 s | yes | Bird-like idle: sharp glances down and to the sides, head tilt, blinks | default idle |
+| `Dance` | 4.0 s | yes | Rocks side to side in place (120 BPM), small bounce, head nods, a quack at the end of each phrase. No turning, stays on the spot | button / event |
+| `Laugh` | 3.2 s | yes | Squinting eyes, "ha-ha-ha" beak, body shakes, tears of joy | button / event |
+| `Kiss` | 3.8 s | yes | Leans in, puckers the beak, "mwah", winks, one red heart floats up | button / event |
+| `Sad` | 5.2 s | yes | Head droops, heavy eyelids, sigh, a tear rolls down each cheek | button / event |
+| `Quack` | 0.95 s | no | Double beak open-close | short tap on the duck |
+| `Pet` | 3.6 s | yes | Eyes half-close, head pushes up into the hand and nuzzles, feathers fluff | press and hold on the duck |
+
+## Usage (three.js)
+
+```js
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const gltf = await new GLTFLoader().loadAsync('models/duck.glb');
+const duck = gltf.scene;
+scene.add(duck);
+
+const mixer = new THREE.AnimationMixer(duck);
+const clip = (name) => mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, name));
+
+// idle loop
+let current = clip('LookAround');
+current.play();
+
+// switch between looping moods with a short cross-fade
+function playMood(name) {
+  const next = clip(name);
+  next.reset().play();
+  current.crossFadeTo(next, 0.3, false);
+  current = next;
+}
+
+// one-shot quack on tap, played on top of the current mood
+function quack() {
+  const a = clip('Quack');
+  a.setLoop(THREE.LoopOnce, 1);
+  a.clampWhenFinished = false;
+  a.reset().play();
+}
+
+// in the render loop
+mixer.update(clock.getDelta());
+```
+
+Tips:
+- **Tap vs. hold.** On `pointerdown` on the duck, start a ~300 ms timer. Release before it fires with little movement: play `Quack`. Timer fires: cross-fade to `Pet` and back to the previous mood on `pointerup`.
+- **Lighting.** The eyes and rubber look best with an environment map (e.g. three.js `RoomEnvironment`) plus one directional light.
+- **Smaller file.** If you need it smaller, compress with [glTF-Transform](https://gltf-transform.dev/) (`gltf-transform meshopt models/duck.glb duck.min.glb`); the app then needs the Meshopt decoder.
