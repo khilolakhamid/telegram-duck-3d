@@ -4,7 +4,8 @@ A lightweight, low-poly 3D rubber duck with built-in animations, ready to drop i
 
 ```
 models/
-└── duck.glb   # the model + all animations in one file (glTF 2.0 binary)
+├── duck.glb       # the model + all animations in one file (glTF 2.0 binary)
+└── keyboard.glb   # mini keyboard prop, used only by the Typing animation
 ```
 
 ## Model
@@ -12,7 +13,7 @@ models/
 | | |
 |---|---|
 | Format | glTF 2.0 binary (`.glb`), no external files |
-| File size | ~285 KB |
+| File size | ~290 KB |
 | Triangles | ~9,000 for the duck itself (plus a tear and a heart used by effects) |
 | Textures | none: colours come from PBR materials |
 | Shading | smooth normals |
@@ -54,6 +55,65 @@ All clips are stored in `duck.glb`, sampled at 30 fps. Looping clips start and e
 | `Sad` | 5.2 s | yes | Head droops, heavy eyelids, sigh, a tear rolls down each cheek | button / event |
 | `Quack` | 0.95 s | no | Double beak open-close | short tap on the duck |
 | `Pet` | 3.6 s | yes | Eyes half-close, head pushes up into the hand and nuzzles, feathers fluff | press and hold on the duck |
+| `Typing` | 6.56 s | yes | Leans slightly toward the keyboard and watches it while the keys press themselves in quick "words", with the long key between words. Needs `keyboard.glb` (see below) | button / event |
+
+## Keyboard prop (`keyboard.glb`)
+
+The keyboard exists only in the `Typing` animation: add it to the scene when `Typing` starts and remove it (or hide it) when any other animation plays. It is a separate file so the duck stays light and every skin can use it too.
+
+| | |
+|---|---|
+| File size | ~24 KB |
+| Triangles | ~3,500 |
+| Layout | 2 rows × 4: the row nearest the duck is a side key, one long key, a side key; the far row has 4 keys. No labels |
+| Placement | already positioned in the duck's space (on the floor in front of the duck, z ≈ 0.56): add it to the same parent as the duck, with the same transform |
+
+```
+Keyboard
+├── Keyboard_Base
+├── Key_Row1_Left, Key_Long, Key_Row1_Right   row nearest the duck
+└── Key_Row2_1 .. Key_Row2_4                  far row
+```
+
+Materials: `Keyboard_Case`, `Keyboard_Key` (shared by all keys).
+
+`keyboard.glb` has its own `Typing` clip (the key presses). It has the same length as the duck's `Typing` clip, so start both at the same moment and they stay in sync.
+
+**Blue tint on pressed keys.** glTF animations can't change colours, so the soft blue tint is done in code: give every key its own material copy and tint it by how far the key is pressed down.
+
+```js
+const kbGltf = await new GLTFLoader().loadAsync('models/keyboard.glb');
+const keyboard = kbGltf.scene;
+const kbMixer = new THREE.AnimationMixer(keyboard);
+const kbTyping = kbMixer.clipAction(kbGltf.animations[0]);
+
+const KEY = new THREE.Color('#fbf7f3'), TINT = new THREE.Color('#4da3ff');
+const keys = [];
+keyboard.traverse((o) => {
+  if (o.isMesh && o.name.startsWith('Key_')) {
+    o.material = o.material.clone();
+    keys.push({ mesh: o, restY: o.position.y, glow: 0 });
+  }
+});
+
+function startTyping() {
+  duck.parent.add(keyboard);               // keyboard appears only while typing
+  playMood('Typing');                      // duck clip
+  kbTyping.reset().play();                 // key clip, same length
+}
+function stopTyping() {
+  kbTyping.stop();
+  keyboard.removeFromParent();
+}
+
+// in the render loop, after mixer.update(dt) and kbMixer.update(dt)
+for (const k of keys) {
+  const pressed = Math.min(1, (k.restY - k.mesh.position.y) / 0.043);  // 0..1 (full press = 0.043)
+  k.glow = Math.max(pressed, k.glow * Math.pow(0.012, dt));            // fades out after release
+  k.mesh.material.color.copy(KEY).lerp(TINT, 0.5 * k.glow);
+  k.mesh.material.emissive.copy(TINT).multiplyScalar(0.4 * k.glow);
+}
+```
 
 ## Usage (three.js)
 
