@@ -5,7 +5,8 @@ A lightweight, low-poly 3D rubber duck with built-in animations, ready to drop i
 ```
 models/
 ├── duck.glb       # the model + all animations in one file (glTF 2.0 binary)
-└── keyboard.glb   # mini keyboard prop, used only by the Typing animation
+├── keyboard.glb   # mini keyboard prop, used only by the Typing animation
+└── six-seven.glb  # big glossy 3D "6" and "7", used only by the SixSeven animation
 ```
 
 ## Model
@@ -55,6 +56,7 @@ All clips are stored in `duck.glb`, sampled at 30 fps. Looping clips start and e
 | `Sad` | 5.2 s | yes | Head droops, heavy eyelids, sigh, a tear rolls down each cheek | button / event |
 | `Quack` | 0.95 s | no | Double beak open-close | short tap on the duck |
 | `Pet` | 3.6 s | yes | Eyes half-close, head pushes up into the hand and nuzzles, feathers fluff | press and hold on the duck |
+| `SixSeven` | 1.9 s | yes | The "6 7" meme: soft little hops from one foot to the other, rocking side to side, head nods after each touch-down. Smooth seamless loop. Needs `six-seven.glb` (see below) | button / event |
 | `Typing` | 6.56 s | yes | Leans slightly toward the keyboard and watches it while the keys press themselves in quick "words", with the long key between words. Needs `keyboard.glb` (see below) | button / event |
 
 ## Keyboard prop (`keyboard.glb`)
@@ -113,6 +115,47 @@ for (const k of keys) {
   k.mesh.material.color.copy(KEY).lerp(TINT, 0.5 * k.glow);
   k.mesh.material.emissive.copy(TINT).multiplyScalar(0.4 * k.glow);
 }
+```
+
+## "6 7" numbers (`six-seven.glb`)
+
+The numbers exist only in the `SixSeven` animation: add them when `SixSeven` starts and remove them when any other animation plays, the same way as the keyboard.
+
+| | |
+|---|---|
+| File size | ~65 KB |
+| Triangles | ~2,350 |
+| Look | glossy 3D numbers, purple `6` on the duck's right (left of the screen), blue `7` on its left, light-cyan sheen towards the top (vertex colours) |
+| Placement | already positioned in the duck's space: add it to the same parent as the duck, with the same transform |
+
+```
+SixSeven
+├── Number_6_Anchor
+│   └── Number_6
+└── Number_7_Anchor
+    └── Number_7
+```
+
+Materials: `Number_6_Glossy`, `Number_7_Glossy` (clearcoat).
+
+`six-seven.glb` has its own `SixSeven` clip: the numbers bob up and down in turn, like the hands in the meme, in time with the duck's hops. It has the same length as the duck's `SixSeven` clip, so start both at the same moment.
+
+```js
+const ssGltf = await new GLTFLoader().loadAsync('models/six-seven.glb');
+const sixSeven = ssGltf.scene;
+const ssMixer = new THREE.AnimationMixer(sixSeven);
+const ssClip = ssMixer.clipAction(ssGltf.animations[0]);
+
+function startSixSeven() {
+  duck.parent.add(sixSeven);   // numbers appear only for this animation
+  playMood('SixSeven');
+  ssClip.reset().play();
+}
+function stopSixSeven() {
+  ssClip.stop();
+  sixSeven.removeFromParent();
+}
+// in the render loop: ssMixer.update(dt);
 ```
 
 ## Usage (three.js)
