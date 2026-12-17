@@ -7,6 +7,7 @@ models/
 ├── duck.glb       # the model + all animations in one file (glTF 2.0 binary)
 ├── keyboard.glb   # mini keyboard prop, used only by the Typing animation
 └── six-seven.glb  # big glossy 3D "6" and "7", used only by the SixSeven animation
+└── snowfall.glb   # cartoon snowballs around the duck, used only by the Snowman animation
 ```
 
 ## Model
@@ -14,9 +15,9 @@ models/
 | | |
 |---|---|
 | Format | glTF 2.0 binary (`.glb`), no external files |
-| File size | ~520 KB |
-| Triangles | ~9,000 for the duck itself (plus a tear and a heart used by effects) |
-| Textures | none: colours come from PBR materials |
+| File size | ~685 KB |
+| Triangles | ~9,000 for the duck itself (plus effect objects: tears, heart, the snowman copies and the carrot) |
+| Textures | only two small ones: the cheek marks (Gigachad) and the snow (Snowman); everything else is plain PBR colours |
 | Shading | smooth normals |
 | Units / axes | Y up, the duck faces +Z, base sits on y = 0, height ≈ 1.13 |
 
@@ -25,6 +26,7 @@ models/
 ```
 Duck                    root: whole-body motion (dance, laugh, sad...)
 ├── Body
+├── Snowman_Body        snow copy of the body, used only by Snowman
 └── Head                pivot at the neck
     ├── Head_Mesh
     ├── Bill_Upper      pivot at the mouth corner
@@ -35,16 +37,18 @@ Duck                    root: whole-body motion (dance, laugh, sad...)
     ├── Tear_Laugh_R1..3, Tear_Laugh_L1..3
     ├── Tear_Sad_R, Tear_Sad_L
     ├── Cheek_Mark_R, Cheek_Mark_L   cheekbone shadows, used only by Gigachad
+    ├── Snowman_Head    snow copy of the head, used only by Snowman
+    ├── Carrot          carrot nose, used only by Snowman
 └── Heart
 ```
 
-Effect objects (tears, heart, cheek marks) have scale 0 at rest, so they are invisible until an animation shows them.
+Effect objects (tears, heart, cheek marks, snowman parts, carrot) have scale 0 at rest, so they are invisible until an animation shows them.
 
 `Head_Mesh` has one morph target, `Gigachad_Jaw` (square muscular jaw). Its weight is 0 at rest and is driven only by the `Gigachad` clip.
 
 ### Materials
 
-`Rubber_Yellow`, `Beak_Orange`, `Cheek_Mark` (small texture with transparency), `Eye_Glossy`, `Mouth_Dark`, `Tongue_Pink`, `Tear_Blue`, `Heart_Red`.
+`Rubber_Yellow`, `Beak_Orange`, `Cheek_Mark` (small texture with transparency), `Snow` (small soft snow texture), `Carrot_Orange`, `Eye_Glossy`, `Mouth_Dark`, `Tongue_Pink`, `Tear_Blue`, `Heart_Red`.
 
 ## Animations
 
@@ -61,6 +65,7 @@ All clips are stored in `duck.glb`, sampled at 30 fps. Looping clips start and e
 | `Pet` | 3.6 s | yes | Eyes half-close, head pushes up into the hand and nuzzles, feathers fluff | press and hold on the duck |
 | `SixSeven` | 1.9 s | yes | The "6 7" meme: soft little hops from one foot to the other, rocking side to side, head nods after each touch-down. Smooth seamless loop. Needs `six-seven.glb` (see below) | button / event |
 | `Gigachad` | 4.8 s | yes | Turns to the viewer and lifts the head, chest out, squints, the bill narrows and one corner pulls up (mewing), the lower face turns into a soft square jaw and cheekbone shadows appear, then it relaxes back. **Default duck only** (see below) | button / event |
+| `Snowman` | 14.8 s | yes | Cartoon snow falls around the duck. It looks up at the snow, then straight ahead, shivers from the cold, and suddenly turns into a snowman (snow body and head, carrot nose, the bill disappears). Then it shakes itself off: snow chunks fly in all directions and it is a duck again. Needs `snowfall.glb` (see below) | button / event |
 | `Typing` | 6.56 s | yes | Leans slightly toward the keyboard and watches it while the keys press themselves in quick "words", with the long key between words. Needs `keyboard.glb` (see below) | button / event |
 
 ## Keyboard prop (`keyboard.glb`)
@@ -160,6 +165,42 @@ function stopSixSeven() {
   sixSeven.removeFromParent();
 }
 // in the render loop: ssMixer.update(dt);
+```
+
+## Snowfall prop (`snowfall.glb`)
+
+The snowballs exist only in the `Snowman` animation: add the prop when `Snowman` starts and remove it when any other animation plays, the same way as the keyboard and the numbers.
+
+| | |
+|---|---|
+| File size | ~110 KB |
+| Contents | 8 falling snowballs and 18 snow chunks (all the same small sphere mesh, material `Snowball_White`) |
+| Placement | already positioned in the duck's space: add it to the same parent as the duck, with the same transform |
+
+```
+Snowfall
+├── Snowball_1..8       fall from above around the duck; one that touches the head stops and melts
+└── Snow_Chunk_1..18    fly off the duck when it shakes the snow off
+```
+
+`snowfall.glb` has its own `Snowman` clip with the same length as the duck's `Snowman` clip (14.8 s), so start both at the same moment.
+
+```js
+const snowGltf = await new GLTFLoader().loadAsync('models/snowfall.glb');
+const snowfall = snowGltf.scene;
+const snowMixer = new THREE.AnimationMixer(snowfall);
+const snowClip = snowMixer.clipAction(snowGltf.animations[0]);
+
+function startSnowman() {
+  duck.parent.add(snowfall);   // snow appears only for this animation
+  playMood('Snowman');
+  snowClip.reset().play();
+}
+function stopSnowman() {
+  snowClip.stop();
+  snowfall.removeFromParent();
+}
+// in the render loop: snowMixer.update(dt);
 ```
 
 ## Gigachad: default duck only
