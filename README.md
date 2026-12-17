@@ -14,7 +14,7 @@ models/
 | | |
 |---|---|
 | Format | glTF 2.0 binary (`.glb`), no external files |
-| File size | ~290 KB |
+| File size | ~520 KB |
 | Triangles | ~9,000 for the duck itself (plus a tear and a heart used by effects) |
 | Textures | none: colours come from PBR materials |
 | Shading | smooth normals |
@@ -34,14 +34,17 @@ Duck                    root: whole-body motion (dance, laugh, sad...)
     ├── Eye_R / Eye_L   right / left from the duck's point of view
     ├── Tear_Laugh_R1..3, Tear_Laugh_L1..3
     ├── Tear_Sad_R, Tear_Sad_L
+    ├── Cheek_Mark_R, Cheek_Mark_L   cheekbone shadows, used only by Gigachad
 └── Heart
 ```
 
-Effect objects (tears, heart) have scale 0 at rest, so they are invisible until an animation shows them.
+Effect objects (tears, heart, cheek marks) have scale 0 at rest, so they are invisible until an animation shows them.
+
+`Head_Mesh` has one morph target, `Gigachad_Jaw` (square muscular jaw). Its weight is 0 at rest and is driven only by the `Gigachad` clip.
 
 ### Materials
 
-`Rubber_Yellow`, `Beak_Orange`, `Eye_Glossy`, `Mouth_Dark`, `Tongue_Pink`, `Tear_Blue`, `Heart_Red`.
+`Rubber_Yellow`, `Beak_Orange`, `Cheek_Mark` (small texture with transparency), `Eye_Glossy`, `Mouth_Dark`, `Tongue_Pink`, `Tear_Blue`, `Heart_Red`.
 
 ## Animations
 
@@ -57,6 +60,7 @@ All clips are stored in `duck.glb`, sampled at 30 fps. Looping clips start and e
 | `Quack` | 0.95 s | no | Double beak open-close | short tap on the duck |
 | `Pet` | 3.6 s | yes | Eyes half-close, head pushes up into the hand and nuzzles, feathers fluff | press and hold on the duck |
 | `SixSeven` | 1.9 s | yes | The "6 7" meme: soft little hops from one foot to the other, rocking side to side, head nods after each touch-down. Smooth seamless loop. Needs `six-seven.glb` (see below) | button / event |
+| `Gigachad` | 4.8 s | yes | Turns to the viewer and lifts the head, chest out, squints, the bill narrows and one corner pulls up (mewing), the lower face turns into a soft square jaw and cheekbone shadows appear, then it relaxes back. **Default duck only** (see below) | button / event |
 | `Typing` | 6.56 s | yes | Leans slightly toward the keyboard and watches it while the keys press themselves in quick "words", with the long key between words. Needs `keyboard.glb` (see below) | button / event |
 
 ## Keyboard prop (`keyboard.glb`)
@@ -156,6 +160,15 @@ function stopSixSeven() {
   sixSeven.removeFromParent();
 }
 // in the render loop: ssMixer.update(dt);
+```
+
+## Gigachad: default duck only
+
+The `Gigachad` clip is made for `models/duck.glb` only. It uses the `Gigachad_Jaw` morph target and the `Cheek_Mark_*` nodes, which exist only in this file, so don't play it on the skins in `skins/`: hide the Gigachad button (or skip the clip) while a skin is shown.
+
+```js
+const canGigachad = !currentSkin;   // only the plain duck
+if (canGigachad) playMood('Gigachad');
 ```
 
 ## Usage (three.js)
