@@ -16,8 +16,8 @@ models/
 | | |
 |---|---|
 | Format | glTF 2.0 binary (`.glb`), no external files |
-| File size | ~620 KB |
-| Triangles | ~9,000 for the duck itself (plus effect objects: tears, heart, the snowman copies and the carrot) |
+| File size | ~590 KB |
+| Triangles | ~9,000 for the duck itself (plus effect objects: heart, the snowman copies and the carrot) |
 | Textures | only one small snow texture (Snowman); everything else is plain PBR colours |
 | Shading | smooth normals |
 | Units / axes | Y up, the duck faces +Z, base sits on y = 0, height ≈ 1.13 |
@@ -35,18 +35,16 @@ Duck                    root: whole-body motion (dance, laugh, sad...)
     ├── Mouth_Inside    dark mouth cavity, hidden while the beak is closed
     ├── Tongue
     ├── Eye_R / Eye_L   right / left from the duck's point of view
-    ├── Tear_Laugh_R1..3, Tear_Laugh_L1..3
-    ├── Tear_Sad_R, Tear_Sad_L
     ├── Snowman_Head    snow copy of the head, used only by Snowman
     ├── Carrot          carrot nose, used only by Snowman
 └── Heart
 ```
 
-Effect objects (tears, heart, snowman parts, carrot) have scale 0 at rest, so they are invisible until an animation shows them.
+Effect objects (heart, snowman parts, carrot) have scale 0 at rest, so they are invisible until an animation shows them.
 
 ### Materials
 
-`Rubber_Yellow`, `Beak_Orange`, `Snow` (small soft snow texture), `Carrot_Orange`, `Eye_Glossy`, `Mouth_Dark`, `Tongue_Pink`, `Tear_Blue`, `Heart_Red`.
+`Rubber_Yellow`, `Beak_Orange`, `Snow` (small soft snow texture), `Carrot_Orange`, `Eye_Glossy`, `Mouth_Dark`, `Tongue_Pink`, `Heart_Red`.
 
 ## Animations
 
@@ -56,9 +54,9 @@ All clips are stored in `duck.glb`, sampled at 30 fps. Looping clips start and e
 |---|---|---|---|---|
 | `LookAround` | 6.5 s | yes | Bird-like idle: sharp glances down and to the sides, head tilt, blinks | default idle |
 | `Dance` | 4.0 s | yes | Rocks side to side in place (120 BPM), small bounce, head nods, a quack at the end of each phrase. No turning, stays on the spot | button / event |
-| `Laugh` | 3.2 s | yes | Squinting eyes, "ha-ha-ha" beak, body shakes, tears of joy | button / event |
+| `Laugh` | 3.2 s | yes | Squinting eyes, "ha-ha-ha" beak, body shakes | button / event |
 | `Kiss` | 3.8 s | yes | Leans in, puckers the beak, "mwah", winks, one red heart floats up | button / event |
-| `Sad` | 5.2 s | yes | Head droops, heavy eyelids, sigh, a tear rolls down each cheek | button / event |
+| `Sad` | 5.2 s | yes | Head droops, heavy eyelids, sigh | button / event |
 | `Quack` | 0.95 s | no | Double beak open-close | short tap on the duck |
 | `Pet` | 3.6 s | yes | Eyes half-close, head pushes up into the hand and nuzzles, feathers fluff | press and hold on the duck |
 | `SixSeven` | 1.9 s | yes | The "6 7" meme: soft little hops from one foot to the other, rocking side to side, head nods after each touch-down. Smooth seamless loop. Needs `six-seven.glb` (see below) | button / event |
