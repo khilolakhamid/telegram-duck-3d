@@ -16,9 +16,9 @@ models/
 | | |
 |---|---|
 | Format | glTF 2.0 binary (`.glb`), no external files |
-| File size | ~700 KB |
+| File size | ~620 KB |
 | Triangles | ~9,000 for the duck itself (plus effect objects: tears, heart, the snowman copies and the carrot) |
-| Textures | only two small ones: the cheek marks (Gigachad) and the snow (Snowman); everything else is plain PBR colours |
+| Textures | only one small snow texture (Snowman); everything else is plain PBR colours |
 | Shading | smooth normals |
 | Units / axes | Y up, the duck faces +Z, base sits on y = 0, height ≈ 1.13 |
 
@@ -37,19 +37,16 @@ Duck                    root: whole-body motion (dance, laugh, sad...)
     ├── Eye_R / Eye_L   right / left from the duck's point of view
     ├── Tear_Laugh_R1..3, Tear_Laugh_L1..3
     ├── Tear_Sad_R, Tear_Sad_L
-    ├── Cheek_Mark_R, Cheek_Mark_L   cheekbone shadows, used only by Gigachad
     ├── Snowman_Head    snow copy of the head, used only by Snowman
     ├── Carrot          carrot nose, used only by Snowman
 └── Heart
 ```
 
-Effect objects (tears, heart, cheek marks, snowman parts, carrot) have scale 0 at rest, so they are invisible until an animation shows them.
-
-`Head_Mesh` has one morph target, `Gigachad_Jaw` (square muscular jaw). Its weight is 0 at rest and is driven only by the `Gigachad` clip.
+Effect objects (tears, heart, snowman parts, carrot) have scale 0 at rest, so they are invisible until an animation shows them.
 
 ### Materials
 
-`Rubber_Yellow`, `Beak_Orange`, `Cheek_Mark` (small texture with transparency), `Snow` (small soft snow texture), `Carrot_Orange`, `Eye_Glossy`, `Mouth_Dark`, `Tongue_Pink`, `Tear_Blue`, `Heart_Red`.
+`Rubber_Yellow`, `Beak_Orange`, `Snow` (small soft snow texture), `Carrot_Orange`, `Eye_Glossy`, `Mouth_Dark`, `Tongue_Pink`, `Tear_Blue`, `Heart_Red`.
 
 ## Animations
 
@@ -65,7 +62,6 @@ All clips are stored in `duck.glb`, sampled at 30 fps. Looping clips start and e
 | `Quack` | 0.95 s | no | Double beak open-close | short tap on the duck |
 | `Pet` | 3.6 s | yes | Eyes half-close, head pushes up into the hand and nuzzles, feathers fluff | press and hold on the duck |
 | `SixSeven` | 1.9 s | yes | The "6 7" meme: soft little hops from one foot to the other, rocking side to side, head nods after each touch-down. Smooth seamless loop. Needs `six-seven.glb` (see below) | button / event |
-| `Gigachad` | 4.8 s | yes | Turns to the viewer and lifts the head, chest out, squints, the bill narrows and one corner pulls up (mewing), the lower face turns into a soft square jaw and cheekbone shadows appear, then it relaxes back. **Default duck only** (see below) | button / event |
 | `Snowman` | 14.8 s | yes | Cartoon snow falls around the duck. It looks up at the snow, then straight ahead, shivers from the cold, and suddenly turns into a snowman (snow body and head, carrot nose, the bill disappears). Then it shakes itself off: snow chunks fly in all directions and it is a duck again. Needs `snowfall.glb` (see below) | button / event |
 | `Workout` | 3.9 s | yes | Lifts a dumbbell at its side (no arm, the dumbbell moves by itself): a slow heavy lift with trembling, squeezed eyes (one more than the other), frowning, pressed bill and puffed cheeks, holds it up, lowers it, then a small "phew" with the beak. Needs `dumbbell.glb` (see below) | button / event |
 | `Typing` | 6.56 s | yes | Leans slightly toward the keyboard and watches it while the keys press themselves in quick "words", with the long key between words. Needs `keyboard.glb` (see below) | button / event |
@@ -239,15 +235,6 @@ function stopWorkout() {
   dumbbell.removeFromParent();
 }
 // in the render loop: dbMixer.update(dt);
-```
-
-## Gigachad: default duck only
-
-The `Gigachad` clip is made for `models/duck.glb` only. It uses the `Gigachad_Jaw` morph target and the `Cheek_Mark_*` nodes, which exist only in this file, so don't play it on the skins in `skins/`: hide the Gigachad button (or skip the clip) while a skin is shown.
-
-```js
-const canGigachad = !currentSkin;   // only the plain duck
-if (canGigachad) playMood('Gigachad');
 ```
 
 ## Usage (three.js)
