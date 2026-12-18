@@ -6,8 +6,9 @@ A lightweight, low-poly 3D rubber duck with built-in animations, ready to drop i
 models/
 ├── duck.glb       # the model + all animations in one file (glTF 2.0 binary)
 ├── keyboard.glb   # mini keyboard prop, used only by the Typing animation
-└── six-seven.glb  # big glossy 3D "6" and "7", used only by the SixSeven animation
-└── snowfall.glb   # cartoon snowballs around the duck, used only by the Snowman animation
+├── six-seven.glb  # big glossy 3D "6" and "7", used only by the SixSeven animation
+├── snowfall.glb   # cartoon snowballs around the duck, used only by the Snowman animation
+└── dumbbell.glb   # small dumbbell, used only by the Workout animation
 ```
 
 ## Model
@@ -15,7 +16,7 @@ models/
 | | |
 |---|---|
 | Format | glTF 2.0 binary (`.glb`), no external files |
-| File size | ~685 KB |
+| File size | ~700 KB |
 | Triangles | ~9,000 for the duck itself (plus effect objects: tears, heart, the snowman copies and the carrot) |
 | Textures | only two small ones: the cheek marks (Gigachad) and the snow (Snowman); everything else is plain PBR colours |
 | Shading | smooth normals |
@@ -66,6 +67,7 @@ All clips are stored in `duck.glb`, sampled at 30 fps. Looping clips start and e
 | `SixSeven` | 1.9 s | yes | The "6 7" meme: soft little hops from one foot to the other, rocking side to side, head nods after each touch-down. Smooth seamless loop. Needs `six-seven.glb` (see below) | button / event |
 | `Gigachad` | 4.8 s | yes | Turns to the viewer and lifts the head, chest out, squints, the bill narrows and one corner pulls up (mewing), the lower face turns into a soft square jaw and cheekbone shadows appear, then it relaxes back. **Default duck only** (see below) | button / event |
 | `Snowman` | 14.8 s | yes | Cartoon snow falls around the duck. It looks up at the snow, then straight ahead, shivers from the cold, and suddenly turns into a snowman (snow body and head, carrot nose, the bill disappears). Then it shakes itself off: snow chunks fly in all directions and it is a duck again. Needs `snowfall.glb` (see below) | button / event |
+| `Workout` | 3.9 s | yes | Lifts a dumbbell at its side (no arm, the dumbbell moves by itself): a slow heavy lift with trembling, squeezed eyes (one more than the other), frowning, pressed bill and puffed cheeks, holds it up, lowers it, then a small "phew" with the beak. Needs `dumbbell.glb` (see below) | button / event |
 | `Typing` | 6.56 s | yes | Leans slightly toward the keyboard and watches it while the keys press themselves in quick "words", with the long key between words. Needs `keyboard.glb` (see below) | button / event |
 
 ## Keyboard prop (`keyboard.glb`)
@@ -201,6 +203,42 @@ function stopSnowman() {
   snowfall.removeFromParent();
 }
 // in the render loop: snowMixer.update(dt);
+```
+
+## Dumbbell prop (`dumbbell.glb`)
+
+The dumbbell exists only in the `Workout` animation: add it when `Workout` starts and remove it when any other animation plays, the same way as the other props.
+
+| | |
+|---|---|
+| File size | ~60 KB |
+| Look | dark grey rounded plates, light metal bar (materials `Dumbbell_Plate`, `Dumbbell_Bar`) |
+| Placement | already positioned in the duck's space: add it to the same parent as the duck, with the same transform |
+
+```
+Dumbbell
+├── Dumbbell_Bar
+└── Dumbbell_Plates
+```
+
+`dumbbell.glb` has its own `Workout` clip with the same length as the duck's `Workout` clip (3.9 s), so start both at the same moment. The body sway is already baked into the dumbbell's motion, so it also works with the skins.
+
+```js
+const dbGltf = await new GLTFLoader().loadAsync('models/dumbbell.glb');
+const dumbbell = dbGltf.scene;
+const dbMixer = new THREE.AnimationMixer(dumbbell);
+const dbClip = dbMixer.clipAction(dbGltf.animations[0]);
+
+function startWorkout() {
+  duck.parent.add(dumbbell);   // the dumbbell appears only for this animation
+  playMood('Workout');
+  dbClip.reset().play();
+}
+function stopWorkout() {
+  dbClip.stop();
+  dumbbell.removeFromParent();
+}
+// in the render loop: dbMixer.update(dt);
 ```
 
 ## Gigachad: default duck only
