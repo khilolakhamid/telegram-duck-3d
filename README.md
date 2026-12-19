@@ -8,7 +8,8 @@ models/
 ├── keyboard.glb   # mini keyboard prop, used only by the Typing animation
 ├── six-seven.glb  # big glossy 3D "6" and "7", used only by the SixSeven animation
 ├── snowfall.glb   # cartoon snowballs around the duck, used only by the Snowman animation
-└── dumbbell.glb   # small dumbbell, used only by the Workout animation
+├── dumbbell.glb   # small dumbbell, used only by the Workout animation
+└── egg.glb        # the egg: first evolution stage, before the duck hatches (separate object)
 ```
 
 ## Model
@@ -233,6 +234,33 @@ function stopWorkout() {
   dumbbell.removeFromParent();
 }
 // in the render loop: dbMixer.update(dt);
+```
+
+## Egg (`egg.glb`)
+
+The egg is the first evolution stage: the egg comes first, then it becomes the duck. It is a separate object, not a prop: it does not use the duck's nodes, animations or skins, and it is shown on its own (instead of the duck).
+
+| | |
+|---|---|
+| File size | ~125 KB |
+| Triangles | ~2,400 |
+| Look | cream shell with soft beige speckles, matte (material `Egg_Shell`, one 1024×512 colour texture with the speckles baked in) |
+| Units / axes | Y up, base sits on y = 0, height ≈ 1.0 (same scale as the duck) |
+
+```
+Egg           root: rocking, hops and squash (animated)
+└── Egg_Mesh
+```
+
+Animation: one looping clip, `Idle` (10 s): the egg slowly rocks from side to side and hops twice per loop (crouch, small jump, landing squash and a little wobble). Play it on repeat.
+
+```js
+const eggGltf = await new GLTFLoader().loadAsync('models/egg.glb');
+const egg = eggGltf.scene;
+scene.add(egg);
+const eggMixer = new THREE.AnimationMixer(egg);
+eggMixer.clipAction(eggGltf.animations[0]).play();   // Idle, loops
+// in the render loop: eggMixer.update(dt);
 ```
 
 ## Usage (three.js)
