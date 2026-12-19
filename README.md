@@ -242,10 +242,10 @@ The egg is the first evolution stage: the egg comes first, then it becomes the d
 
 | | |
 |---|---|
-| File size | ~125 KB |
-| Triangles | ~2,400 |
+| File size | ~320 KB |
+| Triangles | ~10,400 |
 | Look | cream shell with soft beige speckles, matte (material `Egg_Shell`, one 1024×512 colour texture with the speckles baked in) |
-| Units / axes | Y up, base sits on y = 0, height ≈ 1.0 (same scale as the duck) |
+| Units / axes | Y up, base sits on y = 0, height ≈ 0.93 (same scale as the duck) |
 
 ```
 Egg           root: rocking, hops and squash (animated)
