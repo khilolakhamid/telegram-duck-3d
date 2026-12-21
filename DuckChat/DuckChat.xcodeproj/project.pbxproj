@@ -1,0 +1,512 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+/* Begin PBXBuildFile section */
+		5D0C3123173D03F3DFBA5F5B /* DuckChatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E6274425D58D05B917FB99D; };
+		358701ACCF710035A4563641 /* DuckChatState.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDCA8B3C05E8F0383D15C363; };
+		C7C4BAC7E7B371782E506F29 /* ChatDuckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E47C9150FFC3BD978C781718; };
+		EC394775BD880B4843CBC9B4 /* ChatHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47EE1F6652347B8FAB5C2E65; };
+		03872899AA543E1A4EEBAB74 /* ChatScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC85BC784C68BA22635C0E0D; };
+		EAAB99DAE3DB65FC7F099A61 /* EmojiReactions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FC3949CEBA221DD01A247A0; };
+		108FF4F6860B875D3493C116 /* MessageViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24CCA49B00DA766C2C9E4731; };
+		9C5D14D9A7551D7AFF8EC7DC /* ComposerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0301D75BD2521FF01F6A85D; };
+		6E709C4743E1D4EF22FEFFE3 /* AnimationClip.swift in Sources */ = {isa = PBXBuildFile; fileRef = C690680D3EE65D5868A4A201; };
+		5F8D030218DF38C46E72554F /* AnimationMixer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A576B928D586E8A0236AAF65; };
+		CF96AEC67CC2BD284276E104 /* DuckCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0EA8C26B5EEAEB6E03C8BD; };
+		0C0C937B2DE2EE89305A1FE2 /* DuckRig.swift in Sources */ = {isa = PBXBuildFile; fileRef = B42D6BD1F55F2FB58E02D644; };
+		5C1C213EF91FC8A269359253 /* DuckStage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FC21050C5BBCFF90FCBA053; };
+		AEF42EC5E6F3CA8DEA4C0B6F /* EggRig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC7121AF7E782EF37AF991C; };
+		F5DE95BE7CA52FB6747D5E77 /* GLTFModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B37EACF1F9F6080326746D1D; };
+		FDA7D3116EA253668ADC48A8 /* SceneCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCB9E05B8FBACDC15E9B66A1; };
+		3BB53D1344C7ADC219BF3046 /* SkinEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FA3C9602F62E8A4F29089A7; };
+		491AA9472F73C91FF4188AEB /* EggSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BD555F5CBC48A0DC279353D; };
+		068AE5C9DC06353E4E085808 /* AnimationsWheelPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BB82160ABA03811B4CE809C; };
+		0698F015F1BC235BB4BCE554 /* CustomNamePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 379BF139CF0339896344BC94; };
+		33BA301AA43E7AD854577F19 /* DemoPhone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DBDCF65B6A25A0893C4884F; };
+		67B3D5057AAD996DB493BC7F /* EvolutionPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FB1C7CBAB48E369ABAC93F1; };
+		B2EF8E54D401BD8C66778C6C /* FeaturePopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7100B8615ABD07DBEDCCBF3; };
+		20A93D2E21B909BE6A3ACD01 /* UniqueSkinsPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D1CC2F02D75F6BE98B51271; };
+		707FC33B10E426E2CE7C9F79 /* DuckSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CB6EFAB50DB0CE07533DB75; };
+		9BC80FA8427BDF73F0CD9D6C /* SheetDuckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72C8507D5E76B695E7F16FD6; };
+		F23294577E4B8FB65F38E2E7 /* SparklesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37B53737E220049CB91F8418; };
+		B6B4D32216FE27C5F896F20C /* UnlockButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F9F76F1E362920D0A0E32BA; };
+		B4F50BD8435DEB237F51EFD7 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3915DEDF56D7F2EC99A00D15; };
+		88894F09A289E78A3422FC5A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 54CE9003C596175D1C2BFB5C; };
+		39C29BA15D14A38A03CDD6BE /* NameSticker.json in Resources */ = {isa = PBXBuildFile; fileRef = BB89D39DBF79751C2FEE3CED; };
+		954DC0F09D72A029B66E1659 /* models in Resources */ = {isa = PBXBuildFile; fileRef = 5255B37E0ECE796345CF1191; };
+		E44FBD62E656838A698BE9FF /* skins in Resources */ = {isa = PBXBuildFile; fileRef = 3CE54644EC3374464C9E735C; };
+		F9594955336BBED3F3DDA279 /* GLTFKit2 in Frameworks */ = {isa = PBXBuildFile; productRef = D68A448E4C5EBA99EEB83EDF; };
+		9282A63B8A30AC02309D08D6 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = BC6D3412C9A0A8DFC3DD8970; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F5BF48AA40CAD7891EB709FC /* DuckChat.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DuckChat.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E6274425D58D05B917FB99D /* DuckChatApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuckChatApp.swift"; sourceTree = "<group>"; };
+		EDCA8B3C05E8F0383D15C363 /* DuckChatState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuckChatState.swift"; sourceTree = "<group>"; };
+		E47C9150FFC3BD978C781718 /* ChatDuckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ChatDuckView.swift"; sourceTree = "<group>"; };
+		47EE1F6652347B8FAB5C2E65 /* ChatHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ChatHeader.swift"; sourceTree = "<group>"; };
+		FC85BC784C68BA22635C0E0D /* ChatScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ChatScreen.swift"; sourceTree = "<group>"; };
+		5FC3949CEBA221DD01A247A0 /* EmojiReactions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EmojiReactions.swift"; sourceTree = "<group>"; };
+		24CCA49B00DA766C2C9E4731 /* MessageViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MessageViews.swift"; sourceTree = "<group>"; };
+		E0301D75BD2521FF01F6A85D /* ComposerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ComposerView.swift"; sourceTree = "<group>"; };
+		C690680D3EE65D5868A4A201 /* AnimationClip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AnimationClip.swift"; sourceTree = "<group>"; };
+		A576B928D586E8A0236AAF65 /* AnimationMixer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AnimationMixer.swift"; sourceTree = "<group>"; };
+		BD0EA8C26B5EEAEB6E03C8BD /* DuckCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuckCatalog.swift"; sourceTree = "<group>"; };
+		B42D6BD1F55F2FB58E02D644 /* DuckRig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuckRig.swift"; sourceTree = "<group>"; };
+		5FC21050C5BBCFF90FCBA053 /* DuckStage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuckStage.swift"; sourceTree = "<group>"; };
+		8DC7121AF7E782EF37AF991C /* EggRig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EggRig.swift"; sourceTree = "<group>"; };
+		B37EACF1F9F6080326746D1D /* GLTFModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GLTFModel.swift"; sourceTree = "<group>"; };
+		DCB9E05B8FBACDC15E9B66A1 /* SceneCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SceneCanvas.swift"; sourceTree = "<group>"; };
+		4FA3C9602F62E8A4F29089A7 /* SkinEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SkinEffects.swift"; sourceTree = "<group>"; };
+		8BD555F5CBC48A0DC279353D /* EggSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EggSheet.swift"; sourceTree = "<group>"; };
+		0BB82160ABA03811B4CE809C /* AnimationsWheelPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AnimationsWheelPage.swift"; sourceTree = "<group>"; };
+		379BF139CF0339896344BC94 /* CustomNamePage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CustomNamePage.swift"; sourceTree = "<group>"; };
+		7DBDCF65B6A25A0893C4884F /* DemoPhone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DemoPhone.swift"; sourceTree = "<group>"; };
+		3FB1C7CBAB48E369ABAC93F1 /* EvolutionPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EvolutionPage.swift"; sourceTree = "<group>"; };
+		F7100B8615ABD07DBEDCCBF3 /* FeaturePopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FeaturePopup.swift"; sourceTree = "<group>"; };
+		5D1CC2F02D75F6BE98B51271 /* UniqueSkinsPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UniqueSkinsPage.swift"; sourceTree = "<group>"; };
+		6CB6EFAB50DB0CE07533DB75 /* DuckSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuckSheet.swift"; sourceTree = "<group>"; };
+		72C8507D5E76B695E7F16FD6 /* SheetDuckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SheetDuckView.swift"; sourceTree = "<group>"; };
+		37B53737E220049CB91F8418 /* SparklesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SparklesView.swift"; sourceTree = "<group>"; };
+		4F9F76F1E362920D0A0E32BA /* UnlockButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UnlockButton.swift"; sourceTree = "<group>"; };
+		3915DEDF56D7F2EC99A00D15 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme.swift"; sourceTree = "<group>"; };
+		54CE9003C596175D1C2BFB5C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		BB89D39DBF79751C2FEE3CED /* NameSticker.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "NameSticker.json"; sourceTree = "<group>"; };
+		5255B37E0ECE796345CF1191 /* models */ = {isa = PBXFileReference; lastKnownFileType = folder; name = models; path = ../models; sourceTree = SOURCE_ROOT; };
+		3CE54644EC3374464C9E735C /* skins */ = {isa = PBXFileReference; lastKnownFileType = folder; name = skins; path = ../skins; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8F51EF3B9040A527832BEBBA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F9594955336BBED3F3DDA279 /* GLTFKit2 in Frameworks */,
+				9282A63B8A30AC02309D08D6 /* Lottie in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2B731CEFC6751AAE0EC69B98 = {
+			isa = PBXGroup;
+			children = (
+				20F4BD606C0F6D1645AE4919 /* DuckChat */,
+				9A3BEF18E17A8AAA9488BAAE /* 3D models (from the repo) */,
+				A8CBE22D73EBCC4E5F27B59C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9A3BEF18E17A8AAA9488BAAE /* 3D models (from the repo) */ = {
+			isa = PBXGroup;
+			children = (
+				5255B37E0ECE796345CF1191 /* models */,
+				3CE54644EC3374464C9E735C /* skins */,
+			);
+			name = "3D models (from the repo)";
+			sourceTree = "<group>";
+		};
+		A8CBE22D73EBCC4E5F27B59C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F5BF48AA40CAD7891EB709FC /* DuckChat.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		20F4BD606C0F6D1645AE4919 /* DuckChat */ = {
+			isa = PBXGroup;
+			children = (
+				22EE43E5F9A80405E6DFEACD /* App */,
+				AAC2B1E806E553581CFC9637 /* Chat */,
+				7D6B9BA2304ED85701D91884 /* Composer */,
+				608234BB2B6C795830935D3C /* Duck3D */,
+				BAB54268C3ED1A12EBBA90F5 /* Sheets */,
+				2E50D69C8052B9944A189A26 /* Features */,
+				9D4271900E92BEB4373FF023 /* Evolution */,
+				8D365BD13891B3FD7DE4B52A /* Theme */,
+				D7836E24B5D1D972A77E37FB /* Resources */,
+			);
+			path = DuckChat;
+			sourceTree = "<group>";
+		};
+		22EE43E5F9A80405E6DFEACD /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3E6274425D58D05B917FB99D /* DuckChatApp.swift */,
+				EDCA8B3C05E8F0383D15C363 /* DuckChatState.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		AAC2B1E806E553581CFC9637 /* Chat */ = {
+			isa = PBXGroup;
+			children = (
+				E47C9150FFC3BD978C781718 /* ChatDuckView.swift */,
+				47EE1F6652347B8FAB5C2E65 /* ChatHeader.swift */,
+				FC85BC784C68BA22635C0E0D /* ChatScreen.swift */,
+				5FC3949CEBA221DD01A247A0 /* EmojiReactions.swift */,
+				24CCA49B00DA766C2C9E4731 /* MessageViews.swift */,
+			);
+			path = Chat;
+			sourceTree = "<group>";
+		};
+		7D6B9BA2304ED85701D91884 /* Composer */ = {
+			isa = PBXGroup;
+			children = (
+				E0301D75BD2521FF01F6A85D /* ComposerView.swift */,
+			);
+			path = Composer;
+			sourceTree = "<group>";
+		};
+		608234BB2B6C795830935D3C /* Duck3D */ = {
+			isa = PBXGroup;
+			children = (
+				C690680D3EE65D5868A4A201 /* AnimationClip.swift */,
+				A576B928D586E8A0236AAF65 /* AnimationMixer.swift */,
+				BD0EA8C26B5EEAEB6E03C8BD /* DuckCatalog.swift */,
+				B42D6BD1F55F2FB58E02D644 /* DuckRig.swift */,
+				5FC21050C5BBCFF90FCBA053 /* DuckStage.swift */,
+				8DC7121AF7E782EF37AF991C /* EggRig.swift */,
+				B37EACF1F9F6080326746D1D /* GLTFModel.swift */,
+				DCB9E05B8FBACDC15E9B66A1 /* SceneCanvas.swift */,
+				4FA3C9602F62E8A4F29089A7 /* SkinEffects.swift */,
+			);
+			path = Duck3D;
+			sourceTree = "<group>";
+		};
+		9D4271900E92BEB4373FF023 /* Evolution */ = {
+			isa = PBXGroup;
+			children = (
+				8BD555F5CBC48A0DC279353D /* EggSheet.swift */,
+			);
+			path = Evolution;
+			sourceTree = "<group>";
+		};
+		2E50D69C8052B9944A189A26 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				0BB82160ABA03811B4CE809C /* AnimationsWheelPage.swift */,
+				379BF139CF0339896344BC94 /* CustomNamePage.swift */,
+				7DBDCF65B6A25A0893C4884F /* DemoPhone.swift */,
+				3FB1C7CBAB48E369ABAC93F1 /* EvolutionPage.swift */,
+				F7100B8615ABD07DBEDCCBF3 /* FeaturePopup.swift */,
+				5D1CC2F02D75F6BE98B51271 /* UniqueSkinsPage.swift */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		D7836E24B5D1D972A77E37FB /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C001CEA9411B22162FFD3899 /* Lottie */,
+				54CE9003C596175D1C2BFB5C /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		C001CEA9411B22162FFD3899 /* Lottie */ = {
+			isa = PBXGroup;
+			children = (
+				BB89D39DBF79751C2FEE3CED /* NameSticker.json */,
+			);
+			path = Lottie;
+			sourceTree = "<group>";
+		};
+		BAB54268C3ED1A12EBBA90F5 /* Sheets */ = {
+			isa = PBXGroup;
+			children = (
+				6CB6EFAB50DB0CE07533DB75 /* DuckSheet.swift */,
+				72C8507D5E76B695E7F16FD6 /* SheetDuckView.swift */,
+				37B53737E220049CB91F8418 /* SparklesView.swift */,
+				4F9F76F1E362920D0A0E32BA /* UnlockButton.swift */,
+			);
+			path = Sheets;
+			sourceTree = "<group>";
+		};
+		8D365BD13891B3FD7DE4B52A /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				3915DEDF56D7F2EC99A00D15 /* Theme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42AEFBAE01D2DFD981F7DA7D /* DuckChat */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00E463F3C6A327589D3CDA7C /* Build configuration list for PBXNativeTarget "DuckChat" */;
+			buildPhases = (
+				25D902C24283AB8CFBAC54DF /* Sources */,
+				8F51EF3B9040A527832BEBBA /* Frameworks */,
+				9B207167E5381C47682C6B4F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DuckChat;
+			packageProductDependencies = (
+				D68A448E4C5EBA99EEB83EDF /* GLTFKit2 */,
+				BC6D3412C9A0A8DFC3DD8970 /* Lottie */,
+			);
+			productName = DuckChat;
+			productReference = F5BF48AA40CAD7891EB709FC /* DuckChat.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					42AEFBAE01D2DFD981F7DA7D = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 09FB1B27A017BA875D895D2C /* Build configuration list for PBXProject "DuckChat" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 2B731CEFC6751AAE0EC69B98;
+			packageReferences = (
+				D01422FE3C38EA9EF65CE9B5 /* XCRemoteSwiftPackageReference "GLTFKit2" */,
+				246B82920B6692021C112C99 /* XCRemoteSwiftPackageReference "lottie-spm" */,
+			);
+			productRefGroup = A8CBE22D73EBCC4E5F27B59C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42AEFBAE01D2DFD981F7DA7D /* DuckChat */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9B207167E5381C47682C6B4F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				88894F09A289E78A3422FC5A /* Assets.xcassets in Resources */,
+				39C29BA15D14A38A03CDD6BE /* NameSticker.json in Resources */,
+				954DC0F09D72A029B66E1659 /* models in Resources */,
+				E44FBD62E656838A698BE9FF /* skins in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		25D902C24283AB8CFBAC54DF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D0C3123173D03F3DFBA5F5B /* DuckChatApp.swift in Sources */,
+				358701ACCF710035A4563641 /* DuckChatState.swift in Sources */,
+				C7C4BAC7E7B371782E506F29 /* ChatDuckView.swift in Sources */,
+				EC394775BD880B4843CBC9B4 /* ChatHeader.swift in Sources */,
+				03872899AA543E1A4EEBAB74 /* ChatScreen.swift in Sources */,
+				EAAB99DAE3DB65FC7F099A61 /* EmojiReactions.swift in Sources */,
+				108FF4F6860B875D3493C116 /* MessageViews.swift in Sources */,
+				9C5D14D9A7551D7AFF8EC7DC /* ComposerView.swift in Sources */,
+				6E709C4743E1D4EF22FEFFE3 /* AnimationClip.swift in Sources */,
+				5F8D030218DF38C46E72554F /* AnimationMixer.swift in Sources */,
+				CF96AEC67CC2BD284276E104 /* DuckCatalog.swift in Sources */,
+				0C0C937B2DE2EE89305A1FE2 /* DuckRig.swift in Sources */,
+				5C1C213EF91FC8A269359253 /* DuckStage.swift in Sources */,
+				AEF42EC5E6F3CA8DEA4C0B6F /* EggRig.swift in Sources */,
+				F5DE95BE7CA52FB6747D5E77 /* GLTFModel.swift in Sources */,
+				FDA7D3116EA253668ADC48A8 /* SceneCanvas.swift in Sources */,
+				3BB53D1344C7ADC219BF3046 /* SkinEffects.swift in Sources */,
+				491AA9472F73C91FF4188AEB /* EggSheet.swift in Sources */,
+				068AE5C9DC06353E4E085808 /* AnimationsWheelPage.swift in Sources */,
+				0698F015F1BC235BB4BCE554 /* CustomNamePage.swift in Sources */,
+				33BA301AA43E7AD854577F19 /* DemoPhone.swift in Sources */,
+				67B3D5057AAD996DB493BC7F /* EvolutionPage.swift in Sources */,
+				B2EF8E54D401BD8C66778C6C /* FeaturePopup.swift in Sources */,
+				20A93D2E21B909BE6A3ACD01 /* UniqueSkinsPage.swift in Sources */,
+				707FC33B10E426E2CE7C9F79 /* DuckSheet.swift in Sources */,
+				9BC80FA8427BDF73F0CD9D6C /* SheetDuckView.swift in Sources */,
+				F23294577E4B8FB65F38E2E7 /* SparklesView.swift in Sources */,
+				B6B4D32216FE27C5F896F20C /* UnlockButton.swift in Sources */,
+				B4F50BD8435DEB237F51EFD7 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1BFEF058FC915816555210CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_COMPILATION_MODE = singlefile;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A6120C4C5D30B57B4566307F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = s;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		1A4784061330F2D212DD116C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Duck Chat";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDarkContent;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.khilolakhamid.duckchat;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E8360BD69633DC4B3024D425 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Duck Chat";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDarkContent;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.khilolakhamid.duckchat;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		09FB1B27A017BA875D895D2C /* Build configuration list for PBXProject "DuckChat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1BFEF058FC915816555210CC /* Debug */,
+				A6120C4C5D30B57B4566307F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		00E463F3C6A327589D3CDA7C /* Build configuration list for PBXNativeTarget "DuckChat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A4784061330F2D212DD116C /* Debug */,
+				E8360BD69633DC4B3024D425 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D01422FE3C38EA9EF65CE9B5 /* XCRemoteSwiftPackageReference "GLTFKit2" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/warrenm/GLTFKit2";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.5.17;
+			};
+		};
+		246B82920B6692021C112C99 /* XCRemoteSwiftPackageReference "lottie-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-spm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.5.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D68A448E4C5EBA99EEB83EDF /* GLTFKit2 */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D01422FE3C38EA9EF65CE9B5 /* XCRemoteSwiftPackageReference "GLTFKit2" */;
+			productName = GLTFKit2;
+		};
+		BC6D3412C9A0A8DFC3DD8970 /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 246B82920B6692021C112C99 /* XCRemoteSwiftPackageReference "lottie-spm" */;
+			productName = Lottie;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
